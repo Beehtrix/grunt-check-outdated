@@ -10,13 +10,17 @@ This plugin is a grunt wrapper for [check-outdated](https://www.npmjs.com/packag
 ![Build & Test](https://github.com/db-developer/grunt-check-outdated/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/grunt-check-outdated/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/grunt-check-outdated)
 
-[\[BOTTOM\]](#usage) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
+[\[BOTTOM\]](#versioning) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
 ## content ##
+
+- [Requirements](#requirements)
 
 - Usage (see further down this page)
   - [Getting started guide](#getting-started)
   - [Usage and examples](#usage)
+
+- [Versioning](#versioning)
 
 - Developers
   - [Testing grunt-check-outdated](docs/grunt.md#testing)
@@ -27,6 +31,13 @@ This plugin is a grunt wrapper for [check-outdated](https://www.npmjs.com/packag
   - [API of package grunt-check-outdated](docs/api.index.md)
 
 [Changelog](CHANGELOG.md)
+
+## requirements ##
+
+- **Node.js `>= 24`** — the value of `engines.node` in `package.json`. The plugin is tested on
+  Node.js 24; older versions are not supported since 2.0.0 (see [CHANGELOG.md](CHANGELOG.md)).
+- **Grunt** — the plugin is a Grunt multi-task loaded with `grunt.loadNpmTasks()`, so the consuming
+  project runs it through Grunt 1.x or later on Node.js 24.
 
 ## getting started ##
 
@@ -96,6 +107,31 @@ module.exports = function ( grunt, options ) {
   };
 };
 ```
+
+## versioning ##
+
+**Public interface.** The public interface is the Grunt multi-task `check_outdated`, its options
+and their defaults, the options the task passes on to `check-outdated`, the error behaviour of the
+task, and the supported Node.js and Grunt versions. That means:
+
+- the task name `check_outdated` and the configuration layout shown under [usage](#usage),
+- every documented option (`cwd`, `dryrun`, `quiet`, `node.exec`, `node.opts` and the
+  `checkoutdated` block, including `ignore`, `columns`, `opts`, `depth` and `global`),
+- the documented default values, and
+- the exit status of the task when `check-outdated` reports outdated dependencies.
+
+**Not part of the public interface.** Anything in `src/lib/` is internal and may change in any
+release. The output of `check-outdated` itself is owned by that package, not by this plugin, and
+its format can change without a major release of this plugin.
+
+**What a change means.**
+
+- **Major:** a breaking change to the public interface, such as removing or renaming the task or an
+  option, changing a default that consumers rely on, changing the error behaviour, or dropping a
+  supported Node.js or Grunt version.
+- **Minor:** a new backward-compatible option or capability.
+- **Patch:** a backward-compatible fix that changes no option, no default and no error behaviour,
+  plus documentation and internal changes.
 
 [\[TOP\]](#grunt-check-outdated) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
